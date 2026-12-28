@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f5ef" />
+    <meta
+      name="description"
+      content="Sign in or apply for a LibraryHQ owner account."
+    />
+    <title>Sign in | LibraryHQ</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="login-layout">
+      <section class="welcome-panel" aria-label="LibraryHQ">
+        <a class="brand" href="./" aria-label="LibraryHQ home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M7 11.5C12.2 10.2 16.5 11.2 20 14v18c-3.5-2.8-7.8-3.8-13-2.5v-18Z" />
+              <path d="M33 11.5C27.8 10.2 23.5 11.2 20 14v18c3.5-2.8 7.8-3.8 13-2.5v-18Z" />
+              <path d="M12 17.5c2 .1 3.7.6 5 1.5M12 22c2 .1 3.7.6 5 1.5M28 17.5c-2 .1-3.7.6-5 1.5M28 22c-2 .1-3.7.6-5 1.5" />
+            </svg>
+          </span>
+          <span class="brand-name">
+            <strong>LibraryHQ</strong>
+            <span>OWNER PORTAL</span>
+          </span>
+        </a>
+
+        <div class="welcome-copy">
+          <p class="eyebrow">A better space to focus</p>
+          <h1>Room to learn.<br /><span>Space to grow.</span></h1>
+          <p class="welcome-description">
+            Your library, thoughtfully organized. Sign in or apply to take care
+            of the details that keep learning moving.
+          </p>
+        </div>
+
+        <div class="reading-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-sun"></div>
+          <div class="art-table">
+            <div class="art-book book-back"></div>
+            <div class="art-book book-middle"></div>
+            <div class="art-book book-front"></div>
+            <div class="art-cup"><span></span></div>
+            <div class="art-table-leg leg-left"></div>
+            <div class="art-table-leg leg-right"></div>
+          </div>
+          <div class="art-plant">
+            <span class="plant-stem"></span>
+            <span class="leaf leaf-one"></span>
+            <span class="leaf leaf-two"></span>
+            <span class="leaf leaf-three"></span>
+            <span class="plant-pot"></span>
+          </div>
+        </div>
+
+        <p class="panel-footnote">
+          <span class="footnote-dot"></span>
+          A calm place for focused minds
+        </p>
+      </section>
+
+      <section class="form-panel" aria-labelledby="login-heading">
+        <div class="login-card">
+          <div class="mobile-brand" aria-hidden="true">
+            <span class="brand-mark">
+              <svg viewBox="0 0 40 40" fill="none">
+                <path d="M7 11.5C12.2 10.2 16.5 11.2 20 14v18c-3.5-2.8-7.8-3.8-13-2.5v-18Z" />
+                <path d="M33 11.5C27.8 10.2 23.5 11.2 20 14v18c3.5-2.8 7.8-3.8 13-2.5v-18Z" />
+                <path d="M12 17.5c2 .1 3.7.6 5 1.5M12 22c2 .1 3.7.6 5 1.5M28 17.5c-2 .1-3.7.6-5 1.5M28 22c-2 .1-3.7.6-5 1.5" />
+              </svg>
+            </span>
+            <span class="brand-name">
+              <strong>LibraryHQ</strong>
+              <span>OWNER PORTAL</span>
+            </span>
+          </div>
+
+          <div id="login-view">
+            <p class="eyebrow form-eyebrow">OWNER ACCESS</p>
+            <h2 id="login-heading">Welcome back</h2>
+            <p class="form-intro">Sign in to manage your library.</p>
+
+            <form id="login-form">
+              <label for="username">Username</label>
+              <div class="input-wrap">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="8" r="3.5" />
+                  <path d="M5 20c.7-3.2 3.2-5 7-5s6.3 1.8 7 5" />
+                </svg>
+                <input
+                  id="username"
+                  name="username"
+                  type="text"
+                  autocomplete="username"
+                  placeholder="Enter your username"
+                  required
+                />
+              </div>
+
+              <div class="label-row">
+                <label for="password">Password</label>
+              </div>
+              <div class="input-wrap">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="5" y="10" width="14" height="10" rx="2" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2" />
+                </svg>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Enter your password"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  id="password-toggle"
+                  type="button"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  Show
+                </button>
+              </div>
+
+              <p
+                class="form-message"
+                id="form-message"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
+
+              <button class="submit-button" id="submit-button" type="submit">
+                <span>Sign in</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </form>
+            <p class="auth-switch">
+              New to LibraryHQ?
+              <button id="show-signup" type="button">Create an owner account</button>
+            </p>
+          </div>
+
+          <div id="signup-view" hidden>
+            <p class="eyebrow form-eyebrow">OWNER APPLICATION</p>
+            <h2 id="signup-heading">Create your account</h2>
+            <p class="form-intro">
+              Share your details and documents for administrator review.
+            </p>
+
+            <form id="signup-form">
+              <div class="signup-fields">
+                <div class="signup-field">
+                  <label for="signup-full-name">Owner name</label>
+                  <input
+                    id="signup-full-name"
+                    name="full_name"
+                    type="text"
+                    maxlength="255"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div class="signup-field">
+                  <label for="signup-phone">Phone number</label>
+                  <input
+                    id="signup-phone"
+                    name="phone"
+                    type="tel"
+                    maxlength="20"
+                    autocomplete="tel"
+                    required
+                  />
+                </div>
+                <div class="signup-field">
+                  <label for="signup-email">Email address</label>
+                  <input
+                    id="signup-email"
+                    name="email"
+                    type="email"
+                    maxlength="254"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+                <div class="signup-field">
+                  <label for="signup-password">Password</label>
+                  <input
+                    id="signup-password"
+                    name="password"
+                    type="password"
+                    autocomplete="new-password"
+                    required
+                  />
+                </div>
+                <div class="signup-field">
+                  <label for="signup-library-name">Library name</label>
+                  <input
+                    id="signup-library-name"
+                    name="library_name"
+                    type="text"
+                    maxlength="255"
+                    required
+                  />
+                </div>
+                <div class="signup-field">
+                  <label for="signup-lease-months">Months requested</label>
+                  <input
+                    id="signup-lease-months"
+                    name="requested_lease_months"
+                    type="number"
+                    min="1"
+                    max="120"
+                    step="1"
+                    value="1"
+                    required
+                  />
+                </div>
+                <div class="signup-field signup-field-wide">
+                  <label for="signup-library-address">Library address</label>
+                  <textarea
+                    id="signup-library-address"
+                    name="library_address"
+                    rows="3"
+                    required
+                  ></textarea>
+                </div>
+                <div class="signup-field signup-field-wide">
+                  <label for="signup-documents">Supporting documents</label>
+                  <input
+                    id="signup-documents"
+                    name="documents"
+                    type="file"
+                    accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                    multiple
+                    required
+                  />
+                  <small>Upload 1-5 PDF, JPEG, or PNG files. Maximum 10 MB per file.</small>
+                </div>
+              </div>
+
+              <label class="signup-consent" for="signup-consent">
+                <input id="signup-consent" type="checkbox" required />
+                <span>
+                  I confirm these details are accurate and consent to LibraryHQ
+                  reviewing my application and supporting documents.
+                </span>
+              </label>
+
+              <p
+                class="form-message"
+                id="signup-message"
+                role="alert"
+                aria-live="polite"
+                hidden
+              ></p>
+
+              <p class="signup-review-note">
+                Your application will remain pending until an administrator reviews it.
+                Requested months are not an online payment.
+              </p>
+
+              <button class="submit-button" id="signup-submit" type="submit">
+                <span>Submit application</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </form>
+            <p class="auth-switch">
+              Already have an account?
+              <button id="show-login" type="button">Sign in</button>
+            </p>
+          </div>
+
+          <div
+            class="signup-result session-view"
+            id="signup-pending"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            <span class="success-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="m5 12 4.5 4.5L19 7" />
+              </svg>
+            </span>
+            <p class="eyebrow form-eyebrow">APPLICATION PENDING</p>
+            <h2 id="signup-pending-heading">Payment instructions</h2>
+            <p class="form-intro">
+              Please pay in person. Your account will be activated after the
+              administrator confirms.
+            </p>
+            <div class="signup-payment-rate">
+              <span>Subscription rate</span>
+              <strong>Rs 2,000 <small>per month</small></strong>
+            </div>
+            <div class="signup-payment-summary">
+              <label for="signup-payment-months">Months requested</label>
+              <select id="signup-payment-months" disabled></select>
+              <span>Total to pay in person</span>
+              <strong id="signup-payment-total">Rs 2,000</strong>
+            </div>
+            <p class="signup-payment-status">Payment status: Not recorded</p>
+            <p class="signup-username">
+              Your username
+              <strong id="signup-generated-username"></strong>
+            </p>
+            <button class="submit-button" id="signup-return-login" type="button">
+              Return to sign in
+            </button>
+          </div>
+
+          <div class="security-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3 5 6v5c0 4.5 2.8 8.2 7 10 4.2-1.8 7-5.5 7-10V6l-7-3Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>Your account and library data stay private.</span>
+          </div>
+        </div>
+        <p class="copyright">LIBRARYHQ <span>&middot;</span> OWNER PORTAL</p>
+      </section>
+    </main>
+
+    <main class="dashboard-screen" id="dashboard-screen" hidden>
+      <header class="dashboard-header">
+        <a class="dashboard-brand" href="./" aria-label="LibraryHQ dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M7 11.5C12.2 10.2 16.5 11.2 20 14v18c-3.5-2.8-7.8-3.8-13-2.5v-18Z" />
+              <path d="M33 11.5C27.8 10.2 23.5 11.2 20 14v18c3.5-2.8 7.8-3.8 13-2.5v-18Z" />
+              <path d="M12 17.5c2 .1 3.7.6 5 1.5M12 22c2 .1 3.7.6 5 1.5M28 17.5c-2 .1-3.7.6-5 1.5M28 22c-2 .1-3.7.6-5 1.5" />
+            </svg>
+          </span>
+          <span class="brand-name">
+            <strong>LibraryHQ</strong>
+            <span>OWNER PORTAL</span>
+          </span>
+        </a>
+        <nav class="dashboard-nav" aria-label="Main navigation">
+          <button
+            class="nav-link is-active"
+            id="overview-nav"
+            type="button"
+            aria-current="page"
+          >
+            Overview
+          </button>
+          <button class="nav-link" id="students-nav" type="button">
+            Students
+          </button>
+          <button class="nav-link" id="seats-nav" type="button">
+            Seats
+          </button>
+          <button class="nav-link" id="payments-nav" type="button">
+            Payments
+          </button>
+          <button class="nav-link" id="documents-nav" type="button">
+            Documents
+          </button>
+        </nav>
+        <div class="header-actions">
+          <div class="owner-label">
+            <span class="owner-avatar" aria-hidden="true">O</span>
+            <span>Library owner</span>
+          </div>
+          <button class="sign-out-button" id="sign-out-button" type="button">
+            Sign out
+          </button>
+        </div>
+      </header>
+
+      <section
+        class="dashboard-content"
+        id="overview-page"
+        aria-labelledby="dashboard-heading"
+      >
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow">YOUR LIBRARY</p>
+            <h1 id="dashboard-heading">Dashboard overview</h1>
+            <p class="dashboard-subtitle">
+              A clear view of your students, seats, and collections.
+            </p>
+          </div>
+          <div class="snapshot-date">
+            <span class="snapshot-dot"></span>
+            <span>As of <time id="dashboard-date">--</time></span>
+          </div>
+        </div>
+
+        <div
+          class="dashboard-feedback"
+          id="dashboard-feedback"
+          role="alert"
+          hidden
+        >
+          <span id="dashboard-error-text"></span>
+          <button id="dashboard-retry" type="button">Try again</button>
+        </div>
+
+        <div class="metrics-grid" id="metrics-grid" aria-busy="true">
+          <article class="metric-card">
+            <div class="metric-topline">
+              <span class="metric-icon icon-students" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="9" cy="8" r="3.2" />
+                  <path d="M3.5 19c.5-3.1 2.4-4.8 5.5-4.8s5 1.7 5.5 4.8M16 5.2a3.2 3.2 0 0 1 0 6.2M17 14.4c2.1.5 3.3 2 3.6 4.6" />
+                </svg>
+              </span>
+              <span class="metric-kicker">ENROLMENT</span>
+            </div>
+            <p class="metric-label">Total students</p>
+            <p class="metric-value" id="total-students">--</p>
+            <p class="metric-detail">Currently in your library</p>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-topline">
+              <span class="metric-icon icon-seats" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M6 11V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M4 12h16v6H4zM6 18v2m12-2v2M4 12V9m16 3V9" />
+                </svg>
+              </span>
+              <span class="metric-kicker">CAPACITY</span>
+            </div>
+            <p class="metric-label">Free seats</p>
+            <p class="metric-value" id="free-seats">--</p>
+            <p class="metric-detail" id="free-seats-detail">-- tables in total</p>
+          </article>
+
+          <article class="metric-card metric-card-due">
+            <div class="metric-topline">
+              <span class="metric-icon icon-due" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3v18m4-14.5c-.7-1-2-1.5-4-1.5-2.2 0-3.7 1-3.7 2.7 0 4.2 7.4 1.8 7.4 6.1 0 1.8-1.6 3.2-4 3.2-1.8 0-3.5-.7-4.4-2" />
+                </svg>
+              </span>
+              <span class="metric-kicker">BILLING</span>
+            </div>
+            <p class="metric-label">Payments due</p>
+            <p class="metric-value" id="payments-due">--</p>
+            <p class="metric-detail" id="payments-due-detail">-- students with dues</p>
+          </article>
+
+          <article class="metric-card">
+            <div class="metric-topline">
+              <span class="metric-icon icon-collection" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 19V5m0 14h17M7 15l4-4 3 2 6-7M16 6h4v4" />
+                </svg>
+              </span>
+              <span class="metric-kicker">THIS MONTH</span>
+            </div>
+            <p class="metric-label">Monthly collection</p>
+            <p class="metric-value" id="monthly-collection">--</p>
+            <p class="metric-detail" id="collection-period">--</p>
+          </article>
+        </div>
+
+        <footer class="dashboard-footer">
+          <span class="footer-lock" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="5" y="10" width="14" height="10" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2" />
+            </svg>
+          </span>
+          Dashboard figures are private to your library account.
+        </footer>
+      </section>
+
+      <section
+        class="students-page"
+        id="students-page"
+        aria-labelledby="students-heading"
+        hidden
+      >
+        <div class="students-heading">
+          <div>
+            <p class="eyebrow">YOUR LIBRARY</p>
+            <h1 id="students-heading">Students</h1>
+            <p class="dashboard-subtitle">
+              Search, review, and update your student records.
+            </p>
+          </div>
+          <button class="add-student-button" id="add-student-button" type="button">
+            <span aria-hidden="true">+</span>
+            Add student
+          </button>
+        </div>
+
+        <div class="student-toolbar">
+          <form class="student-search" id="student-search-form" role="search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8" />
+              <path d="m16 16 4 4" />
+            </svg>
+            <label class="visually-hidden" for="student-search-input">
+              Search students by name or phone
+            </label>
+            <input
+              id="student-search-input"
+              type="search"
+              placeholder="Search by name or phone"
+              autocomplete="off"
+            />
+            <button class="search-submit" type="submit">Search</button>
+          </form>
+          <p class="student-count" id="student-count" aria-live="polite"></p>
+        </div>
+
+        <p
+          class="students-feedback"
+          id="students-feedback"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
+        <div class="student-list" id="student-list" aria-live="polite" aria-busy="true"></div>
+      </section>
+
+      <section
+        class="seats-page"
+        id="seats-page"
+        aria-labelledby="seats-heading"
+        hidden
+      >
+        <div class="seats-heading">
+          <div>
+            <p class="eyebrow">TABLE SCHEDULE</p>
+            <h1 id="seats-heading">Seats &amp; tables</h1>
+            <p class="dashboard-subtitle">
+              See who is booked at each table and for how long.
+            </p>
+          </div>
+          <div class="seats-date-controls">
+            <label for="seats-date">Schedule date</label>
+            <input id="seats-date" type="date" />
+            <button class="seat-refresh-button" id="seats-refresh" type="button">
+              Refresh
+            </button>
+          </div>
+        </div>
+
+        <p class="seat-summary" id="seat-summary" aria-live="polite"></p>
+        <p class="seats-feedback" id="seats-feedback" role="alert" hidden></p>
+        <div class="table-grid" id="table-grid" aria-live="polite" aria-busy="true"></div>
+      </section>
+
+      <section
+        class="payments-page"
+        id="payments-page"
+        aria-labelledby="payments-heading"
+        hidden
+      >
+        <div class="payments-heading">
+          <div>
+            <p class="eyebrow">STUDENT BILLING</p>
+            <h1 id="payments-heading">Payments</h1>
+            <p class="dashboard-subtitle">
+              Record student payments and review due dates and history.
+            </p>
+          </div>
+          <button class="seat-refresh-button" id="payments-refresh" type="button">
+            Refresh
+          </button>
+        </div>
+
+        <div class="payment-student-control">
+          <label for="payment-student">Student</label>
+          <select id="payment-student" required>
+            <option value="">Choose a student</option>
+          </select>
+        </div>
+
+        <p class="payments-feedback" id="payments-feedback" role="status" aria-live="polite" hidden></p>
+
+        <div class="payment-summary" id="payment-summary" hidden>
+          <article>
+            <span>Monthly fee</span>
+            <strong id="payment-monthly-fee">--</strong>
+          </article>
+          <article>
+            <span>Next due date</span>
+            <strong id="payment-next-due">--</strong>
+          </article>
+          <article>
+            <span>Balance in listed cycles</span>
+            <strong id="payment-outstanding">--</strong>
+          </article>
+        </div>
+
+        <div class="payments-columns">
+          <section class="payment-panel" aria-labelledby="billing-heading">
+            <div class="payment-panel-heading">
+              <div>
+                <p class="eyebrow">UPCOMING &amp; UNPAID</p>
+                <h2 id="billing-heading">Due dates</h2>
+              </div>
+            </div>
+            <div class="payment-table-wrap">
+              <table class="payment-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Due date</th>
+                    <th scope="col">Due</th>
+                    <th scope="col">Paid</th>
+                    <th scope="col">Balance</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="billing-cycle-list">
+                  <tr><td class="payment-table-empty" colspan="5">Choose a student to view billing cycles.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="payment-panel payment-entry-panel" aria-labelledby="record-payment-heading">
+            <div class="payment-panel-heading">
+              <div>
+                <p class="eyebrow">COLLECTION</p>
+                <h2 id="record-payment-heading">Record a payment</h2>
+              </div>
+            </div>
+            <form id="payment-form">
+              <div class="payment-form-fields">
+                <div class="student-field">
+                  <label for="payment-due-date">Billing cycle</label>
+                  <select id="payment-due-date" required disabled>
+                    <option value="">Choose an unpaid due date</option>
+                  </select>
+                </div>
+                <div class="student-field">
+                  <label for="payment-amount">Amount received</label>
+                  <input
+                    id="payment-amount"
+                    name="amount"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="e.g. 500"
+                    required
+                    disabled
+                  />
+                </div>
+                <div class="student-field">
+                  <label for="payment-paid-on">Payment date</label>
+                  <input id="payment-paid-on" name="paid_on" type="date" required disabled />
+                </div>
+              </div>
+              <p class="payment-form-note">Partial payments are allowed, up to the remaining balance for that billing cycle.</p>
+              <button class="add-student-button payment-submit" id="payment-submit" type="submit" disabled>
+                Record payment
+              </button>
+            </form>
+          </section>
+        </div>
+
+        <section class="payment-panel payment-history-panel" aria-labelledby="payment-history-heading">
+          <div class="payment-panel-heading">
+            <div>
+              <p class="eyebrow">RECEIPTS</p>
+              <h2 id="payment-history-heading">Payment history</h2>
+            </div>
+          </div>
+          <div class="payment-table-wrap">
+            <table class="payment-table">
+              <thead>
+                <tr>
+                  <th scope="col">Payment date</th>
+                  <th scope="col">Billing cycle</th>
+                  <th scope="col">Amount received</th>
+                </tr>
+              </thead>
+              <tbody id="payment-history-list">
+                <tr><td class="payment-table-empty" colspan="3">Choose a student to view payment history.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section
+        class="documents-page"
+        id="documents-page"
+        aria-labelledby="documents-heading"
+        hidden
+      >
+        <div class="documents-heading">
+          <div>
+            <p class="eyebrow">PRIVATE STUDENT FILES</p>
+            <h1 id="documents-heading">Documents</h1>
+            <p class="dashboard-subtitle">
+              Securely view and manage each student's photo and government ID.
+            </p>
+          </div>
+          <button class="seat-refresh-button" id="documents-refresh" type="button">
+            Refresh
+          </button>
+        </div>
+
+        <div class="document-student-control">
+          <label for="document-student">Student</label>
+          <select id="document-student" required>
+            <option value="">Choose a student</option>
+          </select>
+        </div>
+
+        <p class="documents-feedback" id="documents-feedback" role="status" aria-live="polite" hidden></p>
+        <p class="document-privacy-note">
+          Files are private to your library account. Upload PDF, JPEG, or PNG files up to 10 MB.
+          Passport-size photos must be JPEG or PNG.
+        </p>
+        <div
+          class="document-slots"
+          id="document-slots"
+          aria-live="polite"
+          aria-busy="true"
+        ></div>
+      </section>
+    </main>
+
+    <dialog class="student-dialog" id="student-editor-dialog" aria-labelledby="student-editor-title">
+      <form class="student-editor-form" id="student-editor-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">STUDENT RECORD</p>
+            <h2 id="student-editor-title">Add student</h2>
+          </div>
+          <button
+            class="dialog-close"
+            id="student-editor-close"
+            type="button"
+            aria-label="Close student form"
+          >
+            X
+          </button>
+        </div>
+
+        <div class="student-fields">
+          <div class="student-field">
+            <label for="student-name">Full name</label>
+            <input id="student-name" name="name" maxlength="255" required />
+          </div>
+          <div class="student-field">
+            <label for="student-phone">Phone number</label>
+            <input
+              id="student-phone"
+              name="phone"
+              type="tel"
+              maxlength="20"
+              autocomplete="tel"
+              required
+            />
+          </div>
+          <div class="student-field">
+            <label for="student-joining-date">Joining date</label>
+            <input id="student-joining-date" name="joining_date" type="date" required />
+          </div>
+          <div class="student-field">
+            <label for="student-paid-hours">Paid hours per day <span>Optional</span></label>
+            <input
+              id="student-paid-hours"
+              name="paid_hours_per_day"
+              type="number"
+              min="0.01"
+              max="24"
+              step="0.01"
+              placeholder="e.g. 6"
+            />
+          </div>
+          <div class="student-field">
+            <label for="student-monthly-fee">Monthly fee <span>Optional</span></label>
+            <input
+              id="student-monthly-fee"
+              name="monthly_fee"
+              type="number"
+              min="0.01"
+              max="99999999.99"
+              step="0.01"
+              placeholder="e.g. 1200"
+            />
+          </div>
+          <label class="consent-field" for="student-whatsapp-consent">
+            <input
+              id="student-whatsapp-consent"
+              name="whatsapp_consent"
+              type="checkbox"
+            />
+            <span>
+              <strong>WhatsApp reminders</strong>
+              <small>The student has agreed to receive due-date reminders.</small>
+            </span>
+          </label>
+        </div>
+
+        <p
+          class="student-form-message"
+          id="student-form-message"
+          role="alert"
+          aria-live="polite"
+          hidden
+        ></p>
+        <p class="student-form-note">
+          Joining date and monthly fee cannot be changed after a payment is recorded.
+        </p>
+        <div class="dialog-actions">
+          <button class="dialog-cancel" id="student-editor-cancel" type="button">
+            Cancel
+          </button>
+          <button class="add-student-button" id="student-editor-save" type="submit">
+            <span>Add student</span>
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="student-dialog student-detail-dialog" id="student-detail-dialog" aria-labelledby="student-detail-heading">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">STUDENT DETAILS</p>
+          <h2 id="student-detail-heading">Student</h2>
+        </div>
+        <button
+          class="dialog-close"
+          id="student-detail-close"
+          type="button"
+          aria-label="Close student details"
+        >
+          X
+        </button>
+      </div>
+      <dl class="student-detail-list">
+        <div><dt>Phone number</dt><dd id="detail-phone">--</dd></div>
+        <div><dt>Joining date</dt><dd id="detail-joining-date">--</dd></div>
+        <div><dt>Paid hours per day</dt><dd id="detail-paid-hours">--</dd></div>
+        <div><dt>Monthly fee</dt><dd id="detail-monthly-fee">--</dd></div>
+        <div><dt>WhatsApp reminders</dt><dd id="detail-whatsapp-consent">--</dd></div>
+      </dl>
+      <div class="dialog-actions">
+        <button class="dialog-cancel" id="student-detail-done" type="button">
+          Close
+        </button>
+        <button class="add-student-button" id="student-detail-edit" type="button">
+          Edit student
+        </button>
+      </div>
+    </dialog>
+
+    <dialog class="student-dialog document-preview-dialog" id="document-preview-dialog" aria-labelledby="document-preview-heading">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">PRIVATE DOCUMENT</p>
+          <h2 id="document-preview-heading">Document preview</h2>
+        </div>
+        <button
+          class="dialog-close"
+          id="document-preview-close"
+          type="button"
+          aria-label="Close document preview"
+        >
+          X
+        </button>
+      </div>
+      <img class="document-preview-image" id="document-preview-image" alt="" hidden />
+      <div class="dialog-actions">
+        <button class="dialog-cancel" id="document-preview-cancel" type="button">
+          Close
+        </button>
+        <button class="add-student-button" id="document-preview-download" type="button">
+          Download
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>
