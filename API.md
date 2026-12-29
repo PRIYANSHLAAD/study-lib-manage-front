@@ -2,8 +2,9 @@
 
 ## Base URL and authentication
 
-All API paths below are relative to `http://127.0.0.1:8000`. Start the local
-server with:
+The frontend uses `http://127.0.0.1:8000/api` on localhost and
+`https://study-lib-manage-backend.onrender.com/api` on hosted sites. API paths
+below include the `/api` prefix. Start the local server with:
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py runserver

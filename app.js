@@ -1,5 +1,18 @@
-const API_BASE_URL = "http://127.0.0.1:8000";
+const LOCAL_API_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
+const API_BASE_URL = LOCAL_API_HOSTS.has(window.location.hostname)
+  ? "http://127.0.0.1:8000/api"
+  : "https://study-lib-manage-backend.onrender.com/api";
 const TOKEN_STORAGE_KEY = "studyLibraryAuthToken";
+
+function apiUrl(path) {
+  const baseUrl = API_BASE_URL.replace(/\/+$/, "");
+  const endpoint = path.startsWith("/api/")
+    ? path.slice(4)
+    : path.startsWith("/")
+      ? path
+      : `/${path}`;
+  return `${baseUrl}${endpoint}`;
+}
 
 const loginLayout = document.querySelector(".login-layout");
 const loginCard = document.querySelector(".login-card");
@@ -304,10 +317,10 @@ async function submitSignup(event) {
   signupSubmit.disabled = true;
   signupSubmit.querySelector("span").textContent = "Submitting...";
   try {
-    const response = await fetch(
-      `${API_BASE_URL.replace(/\/+$/, "")}/api/auth/signup/`,
-      { method: "POST", body },
-    );
+    const response = await fetch(apiUrl("/api/auth/signup/"), {
+      method: "POST",
+      body,
+    });
     let payload;
     try {
       payload = await response.json();
@@ -370,10 +383,7 @@ async function requestApi(path, options = {}) {
     headers.set("Content-Type", "application/json");
   }
 
-  const response = await fetch(
-    `${API_BASE_URL.replace(/\/+$/, "")}${path}`,
-    { ...options, headers },
-  );
+  const response = await fetch(apiUrl(path), { ...options, headers });
 
   let payload;
   try {
@@ -1151,10 +1161,9 @@ async function requestPrivateDocument(path) {
     throw new Error("Your sign-in token is missing.");
   }
 
-  const response = await fetch(
-    `${API_BASE_URL.replace(/\/+$/, "")}${path}`,
-    { headers: { Authorization: `Token ${token}` } },
-  );
+  const response = await fetch(apiUrl(path), {
+    headers: { Authorization: `Token ${token}` },
+  });
   if (response.status === 401) {
     let message = "Your session expired. Please sign in again.";
     try {
@@ -1688,17 +1697,14 @@ loginForm.addEventListener("submit", async (event) => {
   submitButton.querySelector("span").textContent = "Signing in...";
 
   try {
-    const response = await fetch(
-      `${API_BASE_URL.replace(/\/+$/, "")}/api/auth/login/`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          username: usernameInput.value,
-          password: passwordInput.value,
-        }),
-      },
-    );
+    const response = await fetch(apiUrl("/api/auth/login/"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: usernameInput.value,
+        password: passwordInput.value,
+      }),
+    });
 
     let payload;
     try {
