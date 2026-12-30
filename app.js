@@ -578,7 +578,28 @@ function createStudentElement(student) {
   viewButton.textContent = "View";
   viewButton.setAttribute("aria-label", `View ${student.name}`);
 
-  card.append(identity, joined, hours, fee, viewButton);
+  const actions = document.createElement("div");
+  actions.className = "student-row-actions";
+  const reminderUrl =
+    typeof student.whatsapp_reminder_url === "string"
+      ? student.whatsapp_reminder_url
+      : "";
+  if (/^https:\/\/wa\.me\/\d{8,15}\?text=[A-Za-z0-9%+_.~-]*$/.test(reminderUrl)) {
+    const reminderButton = document.createElement("a");
+    reminderButton.className = "student-reminder-button";
+    reminderButton.href = reminderUrl;
+    reminderButton.target = "_blank";
+    reminderButton.rel = "noopener noreferrer";
+    reminderButton.textContent = "WhatsApp reminder";
+    reminderButton.setAttribute(
+      "aria-label",
+      `Open WhatsApp payment reminder for ${student.name}`,
+    );
+    actions.append(reminderButton);
+  }
+  actions.append(viewButton);
+
+  card.append(identity, joined, hours, fee, actions);
   return card;
 }
 

@@ -859,6 +859,7 @@ button {
 
 .nav-link:focus-visible,
 .student-view-button:focus-visible,
+.student-reminder-button:focus-visible,
 .add-student-button:focus-visible,
 .search-submit:focus-visible,
 .dialog-cancel:focus-visible,
@@ -1330,6 +1331,31 @@ button {
   color: #4f7158;
   font-size: 11px;
   font-weight: 700;
+}
+
+.student-row-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 8px;
+}
+
+.student-reminder-button {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid #d5e7d8;
+  border-radius: 6px;
+  background: #edf7ee;
+  color: #326b43;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.student-reminder-button:hover {
+  background: #e2f1e4;
 }
 
 .student-view-button:hover {
@@ -2590,7 +2616,7 @@ button {
     display: block;
   }
 
-  .student-view-button {
+  .student-row-actions {
     grid-column: 1 / -1;
     justify-self: end;
   }
